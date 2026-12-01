@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nocturne — My Space</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Shippori+Mincho:wght@500;700&amp;family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070b;--panel:#0d0f18;--panel2:#121528;--line:#2a2f52;--ink:#dfe3ee;--mute:#8f97b3;--acc:#9db4ff;--acc2:#b79cff;--btn:#3b4cc0;--glow:rgba(88,70,200,.30);--hatch:rgba(255,255,255,.018);--err:#ffa0b4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#eef0f6;--panel:#e3e6f1;--panel2:#d9ddee;--line:#aab1cf;--ink:#0c0e1c;--mute:#434c6e;--acc:#2f3fa8;--acc2:#5b3fb0;--btn:#2f3fa8;--glow:rgba(120,110,220,.22);--hatch:rgba(0,0,0,.03);--err:#a3173b}}
+:root[data-theme="light"]{--bg:#eef0f6;--panel:#e3e6f1;--panel2:#d9ddee;--line:#aab1cf;--ink:#0c0e1c;--mute:#434c6e;--acc:#2f3fa8;--acc2:#5b3fb0;--btn:#2f3fa8;--glow:rgba(120,110,220,.22);--hatch:rgba(0,0,0,.03);--err:#a3173b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) repeating-linear-gradient(45deg,var(--hatch) 0 1px,transparent 1px 14px);color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.5}
+a{color:var(--ink);text-decoration:none}a:hover{color:var(--acc)}
+.cin{font-family:'Cinzel',Georgia,serif}.jp{font-family:'Shippori Mincho','Hiragino Mincho ProN',serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:8px 28px;border-bottom:1px solid var(--line);background:var(--panel)}
+nav a{min-height:44px;display:inline-flex;align-items:center;margin-left:20px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.24em}
+nav .logo{margin:0;font-family:'UnifrakturMaguntia',serif;font-size:30px;letter-spacing:0;color:var(--acc)}
+.hero{container-type:inline-size;display:flex;flex-wrap:wrap;align-items:center;gap:36px;padding:64px 28px 72px;background:radial-gradient(ellipse at 50% -10%,var(--glow) 0%,transparent 65%)}
+.kick{margin:0 0 14px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.45em;color:var(--acc2)}
+h1{margin:0;font-family:'UnifrakturMaguntia',serif;font-weight:400;font-size:clamp(48px,12cqw,116px);line-height:1.05;overflow-wrap:anywhere;color:var(--ink);text-shadow:0 0 34px var(--glow)}
+[contenteditable]{outline-offset:6px}[contenteditable]:focus{outline:1px dashed var(--acc)}
+.tag{margin:18px 0 0;max-width:520px;font-style:italic;font-size:24px;color:var(--mute)}
+.hint{margin:10px 0 0;font-size:15px;color:var(--mute)}
+.arch{position:relative;flex:0 1 280px;min-width:210px;aspect-ratio:3/4;border:1px solid var(--ink);border-radius:170px 170px 0 0;padding:8px;cursor:pointer;display:block}
+.arch>span{display:flex;height:100%;border:1px solid var(--acc2);border-radius:160px 160px 0 0;background:linear-gradient(180deg,var(--panel2),var(--bg));align-items:flex-end;justify-content:center;padding:18px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.25em;color:var(--mute);text-align:center;overflow:hidden}
+.arch img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;border-radius:160px 160px 0 0}
+.arch:focus-within{outline:2px solid var(--acc);outline-offset:3px}
+.vert{writing-mode:vertical-rl;font-size:21px;letter-spacing:.5em;color:var(--acc2);white-space:nowrap}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 28px;text-align:center;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.35em;color:var(--mute);background:var(--panel)}
+.strip b{color:var(--acc2);font-weight:500}
+section{padding:72px 0 8px}
+h2{margin:0 0 28px;display:flex;align-items:center;gap:18px;font-family:'Cinzel',serif;font-weight:500;font-size:15px;letter-spacing:.45em;color:var(--acc)}
+h2::before,h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+h2::after{background:linear-gradient(270deg,transparent,var(--line))}
+h2 span{font-family:'Shippori Mincho',serif;letter-spacing:.3em;color:var(--mute)}
+.cols{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.main{flex:1 1 520px;min-width:0}.side{flex:0 1 320px;min-width:260px;width:100%}
+.box{background:var(--panel);border:1px solid var(--line);padding:20px;box-shadow:inset 0 0 0 4px var(--panel),inset 0 0 0 5px var(--line)}
+.box h3{margin:0 0 10px;font-family:'Cinzel',serif;font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--acc2)}
+.box p{margin:0;color:var(--mute)}
+label.l{display:block;margin:0 0 6px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;color:var(--mute)}
+textarea,input[type=text]{width:100%;background:var(--bg);border:1px solid var(--mute);color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:20px;padding:10px 14px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;background:var(--btn);color:#fff;border:1px solid var(--acc);font-family:'Cinzel',serif;font-weight:700;font-size:12px;letter-spacing:.3em;cursor:pointer}
+.btn:hover{filter:brightness(1.2)}
+.ghost{background:transparent;color:var(--ink);border-color:var(--mute);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.msg{min-height:26px;margin:10px 0 0;font-style:italic;color:var(--mute)}.msg.bad{color:var(--err)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border:1px solid var(--line)}
+.post{margin-top:24px}
+.post .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.28em;color:var(--acc2)}
+.post .txt{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:21px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.pics img,.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.tiny{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;color:var(--mute);font-family:'Cinzel',serif;font-size:11px;letter-spacing:.28em;cursor:pointer;padding:0}
+.tiny:hover{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.card h3{font-size:12px;overflow-wrap:anywhere}
+.card iframe{display:block;width:100%;border:0;border-radius:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:36px 14px;border:1px dashed var(--line);color:var(--mute);font-style:italic;font-size:21px}
+.add{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+footer{margin-top:72px;border-top:1px solid var(--line);background:var(--panel);padding:36px 28px;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.3em;color:var(--mute)}
+footer a{min-height:44px;display:inline-flex;align-items:center;margin:0 14px;font-size:12px}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<nav>
+<a class="logo" href="#top">Nocturne</a>
+<div><a href="#journal">JOURNAL</a><a href="#songs">SONGS</a><a href="#lists">PLAYLISTS</a><a href="#photos">GALLERY</a></div>
+</nav>
+
+<header id="top" class="hero">
+<div style="flex:1 1 420px;min-width:0">
+<p class="kick">MY OWN LITTLE NIGHT</p>
+<h1 id="name" contenteditable="true" spellcheck="false" role="textbox" aria-label="Your name (click to edit)">[YOUR NAME]</h1>
+<p class="jp" style="margin:10px 0 0;font-size:24px;letter-spacing:.7em;color:var(--mute)">夜想曲</p>
+<p class="tag" id="tag" contenteditable="true" spellcheck="false" role="textbox" aria-label="Tagline (click to edit)">[Your tagline — moonlight, chains, and loud guitars.]</p>
+<p class="hint">Click the name or tagline to edit. Everything here saves in this browser.</p>
+</div>
+<div style="flex:0 1 340px;min-width:230px;display:flex;gap:22px;align-items:stretch">
+<label class="arch" for="avf"><span id="avph">ADD YOUR PHOTO</span><img id="av" alt="Your profile photo" hidden><input class="sr" id="avf" type="file" accept="image/*"></label>
+<div class="vert jp" aria-hidden="true">月 ・ 鎖 ・ 闇</div>
+</div>
+</header>
+
+<div class="strip"><b>◆</b> JOURNAL <b>◆</b> SONGS <b>◆</b> PLAYLISTS <b>◆</b> GALLERY <b>◆</b></div>
+
+<main class="wrap">
+<section id="journal">
+<h2>JOURNAL <span>· 日記</span></h2>
+<div class="cols">
+<div class="main">
+<form class="box" id="pf" autocomplete="off">
+<label class="l" for="pt">WRITE SOMETHING</label>
+<textarea id="pt" maxlength="800" placeholder="What are you listening to, wearing, thinking about tonight?"></textarea>
+<div class="thumbs" id="pv"></div>
+<div class="bar">
+<label class="btn ghost" for="pp" style="margin:0">ADD PHOTOS<input class="sr" id="pp" type="file" accept="image/*" multiple></label>
+<button class="btn" type="submit">POST</button>
+<button class="tiny" type="button" id="pc">CLEAR PHOTOS</button>
+</div>
+<p class="msg" id="pm" role="status" aria-live="polite"></p>
+</form>
+<div id="feed"></div>
+</div>
+<aside class="side">
+<div class="box"><h3>ABOUT ME · 私について</h3>
+<p id="bio" contenteditable="true" spellcheck="false" role="textbox" aria-label="About you (click to edit)">[A few lines about you and your love of visual kei.]</p></div>
+<div class="box" style="margin-top:24px"><h3>BANDS I WORSHIP · 好きなバンド</h3>
+<p id="bands" contenteditable="true" spellcheck="false" role="textbox" aria-label="Favourite bands (click to edit)">[Band one, band two, band three…]</p></div>
+<div class="box" style="margin-top:24px"><h3>CURRENTLY INTO · 今</h3>
+<p id="into" contenteditable="true" spellcheck="false" role="textbox" aria-label="Currently into (click to edit)">[Era, outfit, song, ritual…]</p></div>
+</aside>
+</div>
+</section>
+
+<section id="songs">
+<h2>SONGS <span>· 楽曲</span></h2>
+<form class="add box" id="lf" autocomplete="off">
+<div style="flex:3 1 300px"><label class="l" for="lu">SPOTIFY LINK (SONG, ALBUM OR PLAYLIST)</label><input id="lu" type="text" inputmode="url" placeholder="https://open.spotify.com/track/…"></div>
+<div style="flex:1 1 170px"><label class="l" for="ln">NAME (OPTIONAL)</label><input id="ln" type="text" maxlength="60" placeholder="Name"></div>
+<button class="btn" type="submit">ADD</button>
+</form>
+<p class="msg" id="lm" role="status" aria-live="polite">Songs go here; albums and playlists appear in the next section. In Spotify choose Share, then Copy link.</p>
+<div class="grid" id="sgrid"></div>
+</section>
+
+<section id="lists">
+<h2>PLAYLISTS &amp; ALBUMS <span>· 作品</span></h2>
+<div class="grid" id="pgrid"></div>
+</section>
+
+<section id="photos">
+<h2>GALLERY <span>· 写真</span></h2>
+<div class="gal" id="gal"></div>
+</section>
+</main>
+
+<footer>
+<div><a href="#top">INSTAGRAM</a><a href="#top">X</a><a href="#top">YOUTUBE</a><a href="#top">CONTACT</a></div>
+<p style="margin:14px 0 0">© [YEAR] [YOUR NAME]</p>
+</footer>
+
+<script>
+(function(){
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var $=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var posts=load('nk-posts',[]),links=load('nk-links',[]),prof=load('nk-profile',{});
+if(!Array.isArray(posts))posts=[];if(!Array.isArray(links))links=[];if(!prof||typeof prof!=='object')prof={};
+function isImg(s){return typeof s==='string'&&s.indexOf('data:image/jpeg;base64,')===0}
+function shrink(f,m){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){var s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.src=r.result};r.readAsDataURL(f)})}
+
+['name','tag','bio','bands','into'].forEach(function(id){
+  var e=$(id);if(typeof prof[id]==='string'&&prof[id])e.textContent=prof[id];
+  e.addEventListener('blur',function(){var t=e.textContent.trim();if(t){prof[id]=t;save('nk-profile',prof)}});
+  e.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&(id==='name'||id==='tag')){ev.preventDefault();e.blur()}});
+});
+function showAv(){if(isImg(prof.av)){$('av').src=prof.av;$('av').hidden=false;$('avph').textContent=''}}
+showAv();
+$('avf').addEventListener('change',function(){var f=this.files[0],inp=this;if(!f)return;
+  shrink(f,600).then(function(d){prof.av=d;if(!save('nk-profile',prof)){delete prof.av;return}showAv()}).catch(function(){});inp.value=''});
+
+/* journal */
+var pend=[],pm=$('pm');
+function say(n,t,bad){n.textContent=t;n.className='msg'+(bad?' bad':'')}
+function prev(){var v=$('pv');v.textContent='';pend.forEach(function(d){var i=el('img');i.src=d;i.alt='Photo to post';v.appendChild(i)})}
+$('pp').addEventListener('change',function(){var inp=this,fs=Array.prototype.slice.call(inp.files).slice(0,4-pend.length);
+  Promise.all(fs.map(function(f){return shrink(f,900)})).then(function(a){pend=pend.concat(a).slice(0,4);prev();inp.value=''}).catch(function(){say(pm,'Could not read that photo.',true)})});
+$('pc').addEventListener('click',function(){pend=[];prev()});
+function fmt(t){return new Date(t).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}).toUpperCase()}
+function renderFeed(){
+  var f=$('feed');f.textContent='';
+  if(!posts.length){var e=el('div','empty','Nothing here yet. Write your first post above.');e.style.marginTop='24px';f.appendChild(e)}
+  posts.forEach(function(p,i){
+    var a=el('article','box post'),m=el('div','meta'),b=el('button','tiny','DELETE');
+    m.appendChild(el('span',null,fmt(p.t)));b.type='button';b.setAttribute('aria-label','Delete this post');
+    b.addEventListener('click',function(){posts.splice(i,1);save('nk-posts',posts);renderFeed();renderGal()});m.appendChild(b);a.appendChild(m);
+    if(p.text)a.appendChild(el('p','txt',p.text));
+    var imgs=(p.imgs||[]).filter(isImg);
+    if(imgs.length){var g=el('div','pics');imgs.forEach(function(d){var i2=el('img');i2.src=d;i2.alt='Photo from post';i2.loading='lazy';g.appendChild(i2)});a.appendChild(g)}
+    f.appendChild(a);
+  });
+}
+function renderGal(){
+  var g=$('gal');g.textContent='';var n=0;
+  posts.forEach(function(p){(p.imgs||[]).filter(isImg).forEach(function(d){var i=el('img');i.src=d;i.alt='Gallery photo';i.loading='lazy';g.appendChild(i);n++})});
+  if(!n){g.className='grid';g.appendChild(el('div','empty','Photos you add to journal posts collect here.'))}else g.className='gal';
+}
+$('pf').addEventListener('submit',function(e){e.preventDefault();
+  var t=$('pt').value.trim();if(!t&&!pend.length){say(pm,'Write something or add a photo first.',true);return}
+  posts.unshift({id:Date.now(),t:Date.now(),text:t,imgs:pend.slice()});
+  if(!save('nk-posts',posts)){posts.shift();say(pm,'This browser’s storage is full. Delete old posts or use fewer photos.',true);return}
+  $('pt').value='';pend=[];prev();say(pm,'Posted.');renderFeed();renderGal()});
+
+/* songs & playlists */
+function parse(u){u=(u||'').trim();
+  var m=u.match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(album|playlist|track)\/([A-Za-z0-9]{10,30})/)||u.match(/^spotify:(album|playlist|track):([A-Za-z0-9]{10,30})$/);
+  return m?{type:m[1],id:m[2]}:null}
+function card(a,i){
+  var c=el('article','box card'),h=el('h3',null,a.label||a.type.toUpperCase());c.appendChild(h);
+  var f=el('iframe');f.src='https://open.spotify.com/embed/'+a.type+'/'+a.id;f.height=a.type==='track'?'152':'352';f.loading='lazy';
+  f.title='Spotify player: '+(a.label||a.type);f.setAttribute('allow','autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');c.appendChild(f);
+  var r=el('div','row'),l=el('a','tiny','OPEN IN SPOTIFY');l.href='https://open.spotify.com/'+a.type+'/'+a.id;l.target='_blank';l.rel='noopener noreferrer';
+  var b=el('button','tiny','REMOVE');b.type='button';b.setAttribute('aria-label','Remove '+(a.label||a.type));
+  b.addEventListener('click',function(){links.splice(i,1);save('nk-links',links);renderLinks();say($('lm'),'Removed.')});
+  r.appendChild(l);r.appendChild(b);c.appendChild(r);return c}
+function renderLinks(){
+  var s=$('sgrid'),p=$('pgrid');s.textContent='';p.textContent='';var ns=0,np=0;
+  links.forEach(function(a,i){if(a.type==='track'){s.appendChild(card(a,i));ns++}else{p.appendChild(card(a,i));np++}});
+  if(!ns)s.appendChild(el('div','empty','No songs yet. Add a track link above.'));
+  if(!np)p.appendChild(el('div','empty','No playlists or albums yet. Add one above.'));
+}
+$('lf').addEventListener('submit',function(e){e.preventDefault();
+  var u=$('lu'),n=$('ln'),p=parse(u.value),lm=$('lm');
+  if(!p){say(lm,'That doesn’t look like a Spotify link. It should start with open.spotify.com/.',true);return}
+  for(var i=0;i<links.length;i++)if(links[i].id===p.id){say(lm,'That one is already here.',true);return}
+  links.unshift({type:p.type,id:p.id,label:n.value.trim()});save('nk-links',links);
+  u.value='';n.value='';renderLinks();say(lm,p.type==='track'?'Added to Songs.':'Added to Playlists & Albums.')});
+renderFeed();renderGal();renderLinks();
+})();
+</script>
+</body>
+</html>
